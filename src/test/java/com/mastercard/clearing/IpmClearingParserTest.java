@@ -65,6 +65,9 @@ public class IpmClearingParserTest {
 
         // Address info
         assertNotNull("Txn1 address should exist", txn1.getAddress());
+        assertEquals("SHERIDAN", txn1.getAddress().getCity());
+        assertEquals("WY", txn1.getAddress().getState());
+        assertEquals("82801-0000", txn1.getAddress().getPostalCode());
         assertEquals("USA", txn1.getAddress().getCountry());
 
         // Transaction detail

@@ -12,7 +12,7 @@ public class TransactionDetail implements IpmRecord {
 
     private static final int POS_PROCESSING_CODE =  11; // len  6
     private static final int POS_TXN_DESC        =  29; // len 35
-    private static final int POS_AMOUNT_BLOCK    =  64; // len 30  (covers both amounts)
+    private static final int POS_AMOUNT_BLOCK    =  64; // len 32  (6 prefix + 13 billing + 13 settlement)
 
     private String processingCode;
     private String transactionDescription;
@@ -24,12 +24,12 @@ public class TransactionDetail implements IpmRecord {
         d.processingCode        = sub(line, POS_PROCESSING_CODE,  6);
         d.transactionDescription = sub(line, POS_TXN_DESC,       35);
 
-        // Amount block: 6 prefix + 13 billing + 11 settlement  = 30 chars
-        String block = line.length() >= POS_AMOUNT_BLOCK + 30
-                ? line.substring(POS_AMOUNT_BLOCK, POS_AMOUNT_BLOCK + 30) : "";
-        if (block.length() >= 19) {
+        // Amount block: 6 prefix + 13 billing + 13 settlement = 32 chars
+        String block = line.length() >= POS_AMOUNT_BLOCK + 32
+                ? line.substring(POS_AMOUNT_BLOCK, POS_AMOUNT_BLOCK + 32) : "";
+        if (block.length() >= 32) {
             d.billingAmount    = block.substring(6, 19).trim();   // 13 chars
-            d.settlementAmount = block.substring(19).trim();       // 11 chars
+            d.settlementAmount = block.substring(19, 32).trim();   // 13 chars
         }
         return d;
     }

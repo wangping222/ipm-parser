@@ -8,11 +8,11 @@ package com.mastercard.clearing.model;
  */
 public class AddressInfo implements IpmRecord {
 
-    private static final int POS_ADDRESS_LINE = 11; // len 80
-    private static final int POS_CITY         = 167; // len 15
-    private static final int POS_STATE        = 182; // len 2
-    private static final int POS_POSTAL       = 184; // len 10
-    private static final int POS_COUNTRY      = 194; // len 3
+    private static final int POS_ADDRESS_LINE =  11; // len 80
+    private static final int POS_CITY         =  91; // len 30
+    private static final int POS_STATE        = 121; // len  2
+    private static final int POS_POSTAL       = 124; // len 10
+    private static final int POS_COUNTRY      = 134; // len  3
 
     private String addressLine;
     private String city;
@@ -23,7 +23,7 @@ public class AddressInfo implements IpmRecord {
     public static AddressInfo parse(String line) {
         AddressInfo a = new AddressInfo();
         a.addressLine = sub(line, POS_ADDRESS_LINE, 80);
-        a.city        = sub(line, POS_CITY,        15);
+        a.city        = sub(line, POS_CITY,        30);
         a.state       = sub(line, POS_STATE,        2);
         a.postalCode  = sub(line, POS_POSTAL,      10);
         a.country     = sub(line, POS_COUNTRY,      3);
